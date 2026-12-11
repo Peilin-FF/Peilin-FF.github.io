@@ -327,6 +327,18 @@ a:hover { text-decoration: underline; }
   .xp-col + .xp-col { margin-top: 2.4em; }
 }
 
+/* Wide screens: the hero becomes a sticky sidebar, so the page fills the width while text keeps its measure. */
+@media (min-width: 1200px) {
+  .is-home .topbar { padding-left: max(16px, calc((100vw - 1190px) / 2 + 16px)); padding-right: max(16px, calc((100vw - 1190px) / 2 + 16px)); }
+  .home-page { max-width: 1190px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 72px; align-items: start; }
+  .home-hero { position: sticky; top: 96px; display: block; }
+  .home-avatar { width: 160px; height: 160px; margin-bottom: 22px; }
+  .home-name { font-size: 38px; }
+  .home-name span { display: block; margin-top: 6px; font-size: 22px; }
+  .home-role { font-size: 15.5px; }
+  .home-about { margin-top: 0; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 17.5px; }
   .note, .blog { padding-top: 36px; }

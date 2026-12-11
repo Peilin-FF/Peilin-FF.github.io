@@ -8,7 +8,8 @@ layout: blog-base
 {%- assign parts = content | split: "<!--cv-->" -%}
 {%- assign me = site.author.name -%}
 {%- assign news = site.data.news -%}
-<main class="home-page">
+{%- comment -%} On wide screens the hero becomes a sticky sidebar next to the main column. {%- endcomment %}
+<div class="home-page">
   <header class="home-hero" id="about-me">
     <img class="home-avatar" src="{{ site.author.avatar }}" alt="{{ me }}">
     <div>
@@ -23,6 +24,7 @@ layout: blog-base
     </div>
   </header>
 
+  <main class="home-main">
   <section class="home-about">
 {{ parts[0] }}
   </section>
@@ -121,4 +123,5 @@ layout: blog-base
 {{ parts[1] }}
   </section>
   {%- endif %}
-</main>
+  </main>
+</div>
