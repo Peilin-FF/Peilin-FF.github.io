@@ -89,6 +89,7 @@ a:hover { text-decoration: underline; }
 .note-table th, .note-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .note-table th:first-child, .note-table td:first-child { text-align: left; }
 .note-table th { background: var(--table-head); color: var(--ink); font-weight: 600; }
+.note-table.text th, .note-table.text td { text-align: left; white-space: normal; vertical-align: top; }
 
 .note-body pre {
   margin: 0 0 1.2em; padding: 16px 18px; overflow-x: auto; border-radius: 10px; background: var(--code-bg);
