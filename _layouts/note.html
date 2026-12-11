@@ -1,8 +1,10 @@
 ---
 layout: blog-base
 ---
-{%- assign topic = site.data.topics | where: "id", page.topic | first -%}
-{%- assign series = site.data.series | where: "id", page.series | first -%}
+{%- comment -%} Guard the lookups: `where` with an empty value returns the whole list. {%- endcomment -%}
+{%- assign topic = nil -%}{%- assign series = nil -%}
+{%- if page.topic -%}{%- assign topic = site.data.topics | where: "id", page.topic | first -%}{%- endif -%}
+{%- if page.series -%}{%- assign series = site.data.series | where: "id", page.series | first -%}{%- endif -%}
 <div class="progress" id="progress"></div>
 
 <main class="note">

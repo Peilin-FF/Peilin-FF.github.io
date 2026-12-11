@@ -1,6 +1,7 @@
 {%- comment -%} One post in a list. Pass show_topic=true to name its topic. {%- endcomment -%}
 {%- assign row_post = include.post -%}
-{%- assign row_topic = site.data.topics | where: "id", row_post.topic | first -%}
+{%- assign row_topic = nil -%}
+{%- if row_post.topic -%}{%- assign row_topic = site.data.topics | where: "id", row_post.topic | first -%}{%- endif -%}
 <li class="post-row">
   <time class="post-row-date" datetime="{{ row_post.date | date_to_xmlschema }}">{{ row_post.date | date: "%b %-d, %Y" }}</time>
   <div>

@@ -48,7 +48,7 @@ Learning notes and research write-ups, organised by topic and series.
 
 <div class="blog-home">
 {%- for post in site.posts limit: 3 -%}
-{%- assign card_topic = site.data.topics | where: "id", post.topic | first %}
+{%- assign card_topic = nil -%}{%- if post.topic -%}{%- assign card_topic = site.data.topics | where: "id", post.topic | first -%}{%- endif %}
 <a class="blog-card{% if forloop.first %} is-featured{% endif %}" href="{{ post.url }}" target="_self">
 {%- if post.image %}<span class="blog-card-cover"><img src="{{ post.image }}" alt="" loading="lazy"></span>{% endif %}
 <span class="blog-card-body">
