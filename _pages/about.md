@@ -72,10 +72,10 @@ Learning notes and research write-ups, organised by topic and series.
 
 Richmond Sin Jing Xuan<sup>†</sup>, **Peilin Feng**<sup>†</sup>, Wenbin Wang, Soujanya Poria
 
-# 💡 Contribution [![GitHub Stars](https://img.shields.io/github/stars/declare-lab/RLVB?style=social)](https://github.com/declare-lab/RLVB)
-- We propose RLVB, which scores every step against the exact posterior that the simulator computes during training: the agent is rewarded for looking further while the posterior allows several answers, and for committing once the evidence is sufficient. It needs no judge, critic or reward model, and only training uses the posterior.
-- We introduce Pro-Worlds, a visual puzzle benchmark where the agent views a large world through a small window and must decide when it has seen enough.
-- Across three vision-language models and three benchmarks, two unseen in training, RLVB improves the base model in all nine settings, by 17.1% on average, while GRPO and PPO on the outcome reward fall below it. On Pro-Worlds, the trained agent gives only 1 to 2% of its answers on insufficient evidence, against 59 to 94% for the base model.
+# 💡 Contribution [![Project Page](https://img.shields.io/badge/Project-Page-2a6fc4)](https://declare-lab.github.io/RLVB/) [![Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Paper-yellow)](https://huggingface.co/papers/2611.32884) [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow)](https://huggingface.co/collections/richmondsin/rlvb-6afdfc577d5638e2a7b61fab) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/richmondsin/pro-worlds) [![GitHub Stars](https://img.shields.io/github/stars/declare-lab/RLVB?style=social)](https://github.com/declare-lab/RLVB)
+- **RLVB** rewards each step by the exact posterior: keep looking while unsure, commit once the evidence is enough.
+- **Pro-Worlds**: a benchmark that shows a large world through a small window.
+- Beats the base model in all 9 settings (+17.1%), while GRPO and PPO fall below it.
 </div>
 </div>
 
