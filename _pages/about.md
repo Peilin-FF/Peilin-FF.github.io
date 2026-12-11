@@ -49,14 +49,13 @@ Learning notes and research write-ups, organised by topic and series.
 
 <div class="blog-home">
 {%- for post in site.posts limit: 3 -%}
-{%- assign card_topic = nil -%}{%- if post.topic -%}{%- assign card_topic = site.data.topics | where: "id", post.topic | first -%}{%- endif %}
-<a class="blog-card{% if forloop.first %} is-featured{% endif %}" href="{{ post.url }}" target="_self">
-{%- if post.image %}<span class="blog-card-cover"><img src="{{ post.image }}" alt="" loading="lazy"></span>{% endif %}
-<span class="blog-card-body">
-<span class="blog-card-topic">{{ card_topic.name | default: "Blog" }}</span>
-<span class="blog-card-title">{{ post.title }}</span>
-<span class="blog-card-excerpt">{{ post.excerpt | strip_html | strip_newlines }}</span>
-<span class="blog-card-meta">{{ post.date | date: "%b %-d, %Y" }} · {% include blog/read-time.html post=post %}</span>
+{%- assign row_topic = nil -%}{%- if post.topic -%}{%- assign row_topic = site.data.topics | where: "id", post.topic | first -%}{%- endif %}
+<a class="blog-row" href="{{ post.url }}" target="_self">
+<span class="blog-row-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+<span class="blog-row-body">
+<span class="blog-row-title">{{ post.title }}</span>
+<span class="blog-row-excerpt">{{ post.excerpt | strip_html | strip_newlines }}</span>
+<span class="blog-row-meta">{% if row_topic %}{{ row_topic.name }} · {% endif %}{% include blog/read-time.html post=post %}</span>
 </span>
 </a>
 {%- endfor %}
