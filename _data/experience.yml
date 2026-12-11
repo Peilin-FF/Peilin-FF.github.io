@@ -1,0 +1,12 @@
+# Experience on the homepage, newest first. `url` links the organization's name; `note` is Markdown.
+- org: Zhipu AutoGLM
+  url: https://www.zhipuai.cn/zh/research/145
+  when: Feb 2026 – Jul 2026
+  role: Intern
+  note: "GUI agents and post-training · Beijing"
+
+- org: Shanghai National AI Lab
+  url: https://www.shlab.org.cn/
+  when: Feb 2025 – Aug 2025
+  role: Intern, Multimodal Group
+  note: "Agents for Earth observation and synthetic image detection · Shanghai"

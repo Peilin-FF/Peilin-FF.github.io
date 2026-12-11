@@ -1,0 +1,25 @@
+# News on the homepage, newest first. The first four show; the rest fold under "More news".
+# `text` is Markdown; <font color=...> highlights work as before.
+- date: Nov 2026
+  text: "We release <font color=CornflowerBlue>RLVB</font> <font color=MediumVioletRed>(Co-First Author)</font>, reinforcement learning with verifiable beliefs, which teaches lazy agents to keep looking until the evidence is enough, together with the <font color=CornflowerBlue>Pro-Worlds</font> benchmark. Check out the [paper](https://arxiv.org/abs/2611.32884) and [code](https://github.com/declare-lab/RLVB)!"
+- date: Sep 2026
+  text: "We release <font color=CornflowerBlue>BaRe-Mem</font> <font color=MediumVioletRed>(First Author)</font>, a Bayesian reliability memory for robust and adaptive agent consultation. Check out the [paper](https://arxiv.org/abs/2609.35551), [code](https://github.com/declare-lab/BaRe-Mem) and [project page](https://huggingface.co/spaces/Sssunset/BaRe-Mem)!"
+- date: May 2026
+  text: "I am excited to join the [DeCLaRe Lab @ NTU](https://declare-lab.github.io/) supervised by Prof. [Soujanya Poria](https://scholar.google.co.in/citations?hl=en&user=oS6gRc4AAAAJ&view_op=list_works) to pursue my PhD degree. Great new journey!"
+- date: Feb 2026
+  text: "I am excited to intern at **<font color=MediumOrchid>Zhipu AutoGLM</font>**<font color=CadetBlue>@Beijing</font> from Feb. 2026, focusing on GUI-Agent and Post-training. Feel free to have a <font color=Peru>coffee chat</font> with me!"
+- date: Jan 2026
+  text: "Our paper <font color=CornflowerBlue>Earth-Agent</font> <font color=MediumVioletRed>(First Author)</font> was accepted at <font color=Crimson>ICLR (Poster)</font>!"
+- date: Sep 2025
+  text: "Our paper <font color=CornflowerBlue>Spot the Fake</font> <font color=MediumVioletRed>(Second Author)</font> was accepted at <font color=Crimson>NeurIPS (Poster)</font>."
+- date: Jun 2025
+  text: "I received my bachelor's degree at Beihang University, thanks to my teachers and friends, miss you!"
+- date: Jun 2025
+  text: "Our paper <font color=CornflowerBlue>LEGION</font> was accepted at <font color=Crimson>ICCV (Highlight)</font>."
+- date: Jan 2025
+  text: "I am excited to gain the opportunity to intern with the Multimodal Group at the **<font color=PaleVioletRed>Shanghai National AI Lab</font>** from Feb. 2025. I look forward to collaborating with like-minded mentors and peers on interesting and meaningful work."
+# Hidden earlier items, kept from the old page:
+# - date: Dec 2024
+#   text: "My first paper to ICLR 2025 was unfortunately rejected. While it's true that most people's first submission is full of ups and downs, I still feel quite heartbroken. I hope my revised version will stand out at ICML. Fighting!"
+# - date: Oct 2024
+#   text: "I successfully submitted my first paper to ICLR 2025 <font color=MediumVioletRed>(First Author)</font>, marking a milestone to my research career. I hope I will be more excellent in the future."

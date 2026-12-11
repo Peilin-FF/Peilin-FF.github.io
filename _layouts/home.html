@@ -1,0 +1,124 @@
+---
+layout: blog-base
+---
+{%- comment -%}
+  The homepage. The page's Markdown is split at <!--cv-->: the bio above it opens the page,
+  the CV sections below it close the page. News and publications come from _data/.
+{%- endcomment -%}
+{%- assign parts = content | split: "<!--cv-->" -%}
+{%- assign me = site.author.name -%}
+{%- assign news = site.data.news -%}
+<main class="home-page">
+  <header class="home-hero" id="about-me">
+    <img class="home-avatar" src="{{ site.author.avatar }}" alt="{{ me }}">
+    <div>
+      <h1 class="home-name">{{ me }}{% if page.name_zh %} <span lang="zh-CN">{{ page.name_zh }}</span>{% endif %}</h1>
+      <p class="home-role">{{ site.description }}</p>
+      <p class="home-links">
+        {%- if site.author.email %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif -%}
+        {%- if site.author.github %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif -%}
+        {%- if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}">Google Scholar</a>{% endif -%}
+        <a href="/blog/">Blog</a>
+      </p>
+    </div>
+  </header>
+
+  <section class="home-about">
+{{ parts[0] }}
+  </section>
+
+  <section class="home-section xp-section" id="education">
+    {%- assign xp_groups = "Education,Experience" | split: "," %}
+    {%- for group in xp_groups %}
+    {%- if group == "Education" %}{% assign xp_items = site.data.education %}{% else %}{% assign xp_items = site.data.experience %}{% endif %}
+    <div class="xp-col">
+      {%- if group == "Education" %}<span id="-educations"></span>{% else %}<span id="experience"></span><span id="-internships"></span>{% endif %}
+      <h2 class="home-h2">{{ group }}</h2>
+      <ul class="xp-list">
+        {%- for item in xp_items %}
+        <li class="xp">
+          <p class="xp-when">{{ item.when }}</p>
+          <p class="xp-org">{% if item.url %}<a href="{{ item.url }}">{{ item.org }}</a>{% else %}{{ item.org }}{% endif %}</p>
+          <p class="xp-role">{{ item.role }}</p>
+          {%- if item.note %}
+          <p class="xp-note">{{ item.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="home-section" id="news">
+    <span id="-news"></span>
+    <h2 class="home-h2">News</h2>
+    <ul class="news">
+      {%- for item in news limit: 4 %}
+      <li><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- if news.size > 4 %}
+    <details class="news-more">
+      <summary>More news</summary>
+      <ul class="news">
+        {%- for item in news offset: 4 %}
+        <li><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endif %}
+  </section>
+
+  <section class="home-section" id="publications">
+    <span id="-publications"></span>
+    <div class="home-head">
+      <h2 class="home-h2">Publications</h2>
+      {%- if site.author.googlescholar %}<a class="home-more" href="{{ site.author.googlescholar }}">Google Scholar →</a>{% endif %}
+    </div>
+    <p class="home-note">† equal contribution · ✉ corresponding author</p>
+    <ol class="pubs">
+      {%- for pub in site.data.publications %}
+      <li class="pub">
+        <a class="pub-fig" href="{{ pub.url }}" tabindex="-1" aria-hidden="true"><img src="{{ pub.image }}" alt="" loading="lazy"></a>
+        <div class="pub-body">
+          <p class="pub-venue">{{ pub.venue }}</p>
+          <h3 class="pub-title"><a href="{{ pub.url }}">{{ pub.title }}</a></h3>
+          <p class="pub-authors">
+            {%- for author in pub.authors -%}
+              {%- assign author_name = author | remove: "†" | remove: "✉" | strip -%}
+              {%- capture marks -%}{% if author contains "†" %}†{% endif %}{% if author contains "✉" %}✉{% endif %}{%- endcapture -%}
+              {%- if author_name == me %}<b>{{ author_name }}</b>{% else %}{{ author_name }}{% endif -%}
+              {%- if marks != "" %}<sup>{{ marks }}</sup>{% endif -%}
+              {%- unless forloop.last %}, {% endunless -%}
+            {%- endfor -%}
+          </p>
+          {%- if pub.tldr %}
+          <p class="pub-tldr">{{ pub.tldr }}</p>
+          {%- endif %}
+          {%- if pub.links %}
+          <p class="pub-links">{% for link in pub.links %}<a href="{{ link.url }}"{% if link.github %} data-gh="{{ link.github }}"{% endif %}>{{ link.name }}</a>{% endfor %}</p>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="home-section" id="blog">
+    <span id="-blog"></span><span id="-inspiration-notes"></span>
+    <div class="home-head">
+      <h2 class="home-h2">Blog</h2>
+      <a class="home-more" href="/blog/">All posts →</a>
+    </div>
+    <ul class="post-list">
+      {%- for post in site.posts limit: 3 %}{% include blog/post-row.html post=post show_topic=true %}{% endfor %}
+    </ul>
+  </section>
+
+  {%- if parts.size > 1 %}
+  <section class="home-section home-cv">
+{{ parts[1] }}
+  </section>
+  {%- endif %}
+</main>

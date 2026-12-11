@@ -1,0 +1,59 @@
+# Publications on the homepage, newest first.
+# authors: mark equal contribution with † and the corresponding author with ✉; your own name is bolded.
+# links: `github: owner/repo` on a link adds its star count on the page.
+- title: "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe"
+  url: https://arxiv.org/abs/2611.32884
+  venue: arXiv 2026
+  image: /images/paper/RLVB.png
+  authors: [Richmond Sin Jing Xuan†, Peilin Feng†, Wenbin Wang, Soujanya Poria]
+  tldr: Rewards each step by the exact posterior, so agents keep looking until the evidence is enough.
+  links:
+    - { name: Code, url: "https://github.com/declare-lab/RLVB", github: declare-lab/RLVB }
+    - { name: Project, url: "https://declare-lab.github.io/RLVB/" }
+    - { name: Models, url: "https://huggingface.co/collections/richmondsin/rlvb-6afdfc577d5638e2a7b61fab" }
+    - { name: Dataset, url: "https://huggingface.co/datasets/richmondsin/pro-worlds" }
+    - { name: Hugging Face, url: "https://huggingface.co/papers/2611.32884" }
+
+- title: "BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation"
+  url: https://arxiv.org/abs/2609.35551
+  venue: arXiv 2026
+  image: /images/paper/BaRe-Mem.png
+  authors: [Peilin Feng, Zhengyang Huang, Soujanya Poria✉]
+  tldr: An online Bayesian memory of advisor reliability that decides whom to trust and when to consult.
+  links:
+    - { name: Code, url: "https://github.com/declare-lab/BaRe-Mem", github: declare-lab/BaRe-Mem }
+    - { name: Project, url: "https://huggingface.co/spaces/Sssunset/BaRe-Mem" }
+    - { name: Dataset, url: "https://huggingface.co/datasets/Sssunset/BaRe-Mem-Data" }
+    - { name: Blog note, url: "/blog/bare-mem/" }
+
+- title: "Earth-Agent: Unlocking the Full Landscape of Earth Observation with Agents"
+  url: https://arxiv.org/abs/2509.23141
+  venue: ICLR 2026
+  image: /images/paper/Earth-Agent.jpg
+  authors: [Peilin Feng†, Zhutao Lv†, Junyan Ye, Xiaolei Wang, Xinjie Huo, Jinhua Yu, Wanghan Wu, Wenlong Zhang, Lei Bai, Conghui He, Weijia Li✉]
+  tldr: An MCP-based agent for Earth observation that unifies RGB and spectral data, evaluated on the new Earth-Bench.
+  links:
+    - { name: Code, url: "https://github.com/opendatalab/Earth-Agent/", github: opendatalab/Earth-Agent }
+    - { name: Project, url: "https://opendatalab.github.io/Earth-Agent/" }
+    - { name: Dataset, url: "https://huggingface.co/datasets/Sssunset/Earth-Bench" }
+    - { name: 机器之心 report, url: "https://mp.weixin.qq.com/s/-rOj8w2Gv4Lf9baIJyoGoA" }
+
+- title: "Spot the Fake: Large Multimodal Model-Based Synthetic Image Detection with Artifact Explanation"
+  url: https://arxiv.org/abs/2503.14905
+  venue: NeurIPS 2025
+  image: /images/paper/fakevlm.jpg
+  authors: [Siwei Wen†, Junyan Ye†, Peilin Feng, Hengrui Kang, Zichen Wen, Yize Chen, Jiang Wu, Wenjun Wu, Conghui He, Weijia Li✉]
+  tldr: FakeVLM detects synthetic images and explains their artifacts in natural language, trained on the 100K-image FakeClue dataset.
+  links:
+    - { name: Code, url: "https://github.com/opendatalab/FakeVLM/", github: opendatalab/FakeVLM }
+    - { name: Dataset, url: "https://huggingface.co/datasets/lingcco/FakeClue" }
+
+- title: "LEGION: Learning to Ground and Explain for Synthetic Image Detection"
+  url: https://arxiv.org/abs/2503.15264
+  venue: ICCV 2025 Highlight
+  image: /images/paper/legion.png
+  authors: [Hengrui Kang†, Siwei Wen†, Zichen Wen†, Junyan Ye, Weijia Li✉, Peilin Feng, Baichuan Zhou, Bin Wang, Dahua Lin, Linfeng Zhang, Conghui He✉]
+  tldr: Localizes and explains the artifacts in synthetic images, with the pixel-level SynthScars dataset.
+  links:
+    - { name: Code, url: "https://github.com/opendatalab/LEGION/", github: opendatalab/LEGION }
+    - { name: Dataset, url: "https://huggingface.co/datasets/khr0516/SynthScars" }

@@ -99,6 +99,34 @@
     updateToc();
   }
 
+  // Homepage: open outside links in a new tab, and add star counts to code links
+  var home = document.querySelector(".home-page");
+  if (home) {
+    var outside = home.querySelectorAll("a[href^='http']");
+    for (var q = 0; q < outside.length; q++) {
+      if (outside[q].host !== location.host) {
+        outside[q].target = "_blank";
+        outside[q].rel = "noopener";
+      }
+    }
+    var repos = home.querySelectorAll("a[data-gh]");
+    for (var g = 0; g < repos.length; g++) {
+      (function (link) {
+        if (!window.fetch) return;
+        fetch("https://api.github.com/repos/" + link.getAttribute("data-gh"))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (repo) {
+            if (!repo || typeof repo.stargazers_count !== "number") return;
+            var stars = document.createElement("span");
+            stars.className = "pub-stars";
+            stars.textContent = "★ " + repo.stargazers_count;
+            link.appendChild(stars);
+          })
+          .catch(function () {});
+      })(repos[g]);
+    }
+  }
+
   // Blog index: "By topic" / "By date" tabs; #archive opens the date view
   var tabs = document.querySelector(".view-tabs");
   if (tabs) {

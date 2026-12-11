@@ -1,7 +1,7 @@
 /* Interactive figures in notes. Colours come from the note layout's tokens. */
-:root { --c1: #00369f; --c2: #3f8f93; --ok: #2e8b57; --bad: #c9304a; --q: #a4aaaf; --wfill: #f7f8f9; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #7aa2f7; --c2: #6fc3c7; --ok: #5cc58b; --bad: #f07a8c; --q: #737a80; --wfill: #1b1e22; } }
-:root[data-theme="dark"] { --c1: #7aa2f7; --c2: #6fc3c7; --ok: #5cc58b; --bad: #f07a8c; --q: #737a80; --wfill: #1b1e22; }
+:root { --c1: #00369f; --c2: #3f8f93; --ok: #2e8b57; --bad: #c9304a; --q: #a39a8b; --wfill: #fbf8f2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #7aa2f7; --c2: #6fc3c7; --ok: #5cc58b; --bad: #f07a8c; --q: #7e7566; --wfill: #24211d; } }
+:root[data-theme="dark"] { --c1: #7aa2f7; --c2: #6fc3c7; --ok: #5cc58b; --bad: #f07a8c; --q: #7e7566; --wfill: #24211d; }
 
 .widget {
   width: min(940px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%);

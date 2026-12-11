@@ -97,41 +97,6 @@ h1:before, .anchor:before {
     margin-top: -$scroll_offset;
 }
 
-/* Latest blog posts on the homepage: one row per post, date on the left. */
-.blog-home {
-    margin: .8em 0 1em;
-    border-top: 1px solid #e4e6e8;
-
-    .blog-row {
-        display: block;
-        padding: .8em .5em;
-        border-bottom: 1px solid #e4e6e8;
-        color: inherit;
-        text-decoration: none;
-        transition: background-color .15s;
-
-        &:hover {
-            background: #f6f8fb;
-            text-decoration: none;
-            .blog-row-title { color: #00369f; }
-        }
-
-        @include breakpoint($medium) {
-            display: grid;
-            grid-template-columns: 7.2em minmax(0, 1fr);
-            column-gap: 1.2em;
-        }
-    }
-
-    .blog-row-date { display: block; padding-top: .2em; font-size: .75em; color: #9aa0a6; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .blog-row-body { display: block; }
-    .blog-row-title { display: block; font-weight: bold; line-height: 1.35; color: #33383c; transition: color .15s; }
-    .blog-row-excerpt { display: block; margin-top: .2em; font-size: .82em; line-height: 1.5; color: #6a7277; }
-    .blog-row-meta { display: block; margin-top: .3em; font-size: .72em; color: #9aa0a6; }
-}
-
-.blog-home-more { font-size: .85em; }
-
 .badge {
     padding-left: 1rem;
     padding-right: 1rem;

@@ -7,7 +7,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ meta_title }} · {{ site.title }}</title>
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ meta_title }} · {{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ meta_desc }}">
 <meta name="author" content="{{ site.title }}">
 <link rel="canonical" href="{{ base_url }}{{ page.url }}">
@@ -37,14 +37,10 @@
 <body>
 <header class="topbar">
   <a class="home" href="/">{{ site.title }}</a>
-  <nav><a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog</a><a class="wide" href="/#-publications">Publications</a><a href="/">About</a></nav>
+  <nav><a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog</a><a class="wide" href="/#publications">Publications</a><a href="/">About</a></nav>
 </header>
 
 {{ content }}
-
-<footer class="site-end{% unless page.collection == 'posts' %} wide{% endunless %}">
-  <a href="/blog/">All posts</a><a href="/">Homepage</a><a href="/feed.xml">RSS</a>
-</footer>
 
 <script defer src="/assets/js/blog.js"></script>
 </body>
