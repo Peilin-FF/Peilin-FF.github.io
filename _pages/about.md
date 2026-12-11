@@ -28,6 +28,7 @@ I have a deep passion for mathematics, and I served as a teaching assistant for 
 
 
 # 🔥 News
+- *2026.11*: &nbsp;🔥🔥 We release <font color=CornflowerBlue>RLVB</font> <font color=MediumVioletRed>(Co-First Author)</font>, reinforcement learning with verifiable beliefs, which teaches lazy agents to keep looking until the evidence is enough, together with the <font color=CornflowerBlue>Pro-Worlds</font> benchmark. Check out the [paper](https://arxiv.org/abs/2611.32884) and [code](https://github.com/declare-lab/RLVB)!
 - *2026.09*: &nbsp;🔥🔥 We release <font color=CornflowerBlue>BaRe-Mem</font> <font color=MediumVioletRed>(First Author)</font>, a Bayesian reliability memory for robust and adaptive agent consultation. Check out the [paper](https://arxiv.org/abs/2609.35551), [code](https://github.com/declare-lab/BaRe-Mem) and [project page](https://huggingface.co/spaces/Sssunset/BaRe-Mem)!
 - *2026.05*: &nbsp;🎉🎉 I am excited to join in [Declare Lab @ NTU](https://declare-lab.github.io/) supervised by Prof. [Soujanya Poria](https://scholar.google.co.in/citations?hl=en&user=oS6gRc4AAAAJ&view_op=list_works) to persue my PhD degree. Great new journey!
 - *2026.02*: &nbsp;😊😊 I am excited to intern at **<font color=MediumOrchid>Zhipu AutoGLM</font>**<font color=CadetBlue>@Beijing</font> from Feb. 2026, focusing on GUI-Agent and Post-training. Feel to have a  <font color=Peru>coffee chat</font> with me!
@@ -64,6 +65,20 @@ Learning notes and research write-ups, organised by topic and series.
 <p class="blog-home-more">Browse by topic:{% for t in site.data.topics %}{% assign t_count = site.posts | where: "topic", t.id | size %}{% if t_count > 0 %} <a href="/blog/#topic-{{ t.id }}" target="_self">{{ t.name }}</a> ({{ t_count }}) ·{% endif %}{% endfor %} <a href="/blog/" target="_self"><b>All posts →</b></a></p>
 
 # 📝 Publications
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Arxiv</div><img src='images/paper/RLVB.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe](https://arxiv.org/pdf/2611.32884)
+
+Richmond Sin Jing Xuan<sup>†</sup>, **Peilin Feng**<sup>†</sup>, Wenbin Wang, Soujanya Poria
+
+# 💡 Contribution [![GitHub Stars](https://img.shields.io/github/stars/declare-lab/RLVB?style=social)](https://github.com/declare-lab/RLVB)
+- We propose RLVB, which scores every step against the exact posterior that the simulator computes during training: the agent is rewarded for looking further while the posterior allows several answers, and for committing once the evidence is sufficient. It needs no judge, critic or reward model, and only training uses the posterior.
+- We introduce Pro-Worlds, a visual puzzle benchmark where the agent views a large world through a small window and must decide when it has seen enough.
+- Across three vision-language models and three benchmarks, two unseen in training, RLVB improves the base model in all nine settings, by 17.1% on average, while GRPO and PPO on the outcome reward fall below it. On Pro-Worlds, the trained agent gives only 1 to 2% of its answers on insufficient evidence, against 59 to 94% for the base model.
+</div>
+</div>
+
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">Arxiv</div><img src='images/paper/BaRe-Mem.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
